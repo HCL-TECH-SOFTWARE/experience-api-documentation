@@ -6,6 +6,300 @@
         "version": "2.0.0"
     },
     "paths": {
+        "/mapping/common-fields": {
+            "get": {
+                "summary": "Get all common field mappings",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API retrieves all common field mappings configuration for all content source types.\nEach mapping includes an isDefault indicator: true when the mapping matches the default configuration\n(persisted or fallback) and false when the mapping differs from defaults.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": []
+            }
+        },
+        "/mapping/common-fields/search": {
+            "post": {
+                "summary": "Search common field mappings",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API searches common field mappings by key or mapped value. The response always includes all source types and limits each source type mapping to matched field key(s).",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "searchTerm": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Search term matched against field keys and mapped values. Empty returns all mappings.",
+                                        "example": "title"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "searchTerm must be a string."
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/mapping/common-fields/required-fields": {
+            "get": {
+                "summary": "Get required common field names",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API returns the list of required field names that all content source type mappings must define.\nThe fields are derived from the intersection of all source type keys in the server configuration (defaults.json).\nThis endpoint does not require authentication.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": []
+            }
+        },
+        "/mapping/common-fields/{contentSourceType}": {
+            "get": {
+                "summary": "Get common field mapping by source type",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API retrieves the common field mapping for a specific content source type (e.g., wcm, dam,\njcr, portal, website, people). Response includes isDefault: true when the mapping matches the default\nconfiguration (persisted or fallback) and false when the mapping differs from defaults.",
+                "parameters": [
+                    {
+                        "name": "contentSourceType",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type (e.g., wcm, dam, jcr, portal, website, people)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type provided is invalid."
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Common field mapping not found for the source type (not in defaults either)"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": []
+            },
+            "post": {
+                "summary": "Create or add fields to common field mapping",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API creates a new custom field mapping or adds fields to an existing mapping. \nAt least one field must be provided. Returns 409 Conflict if any field already exists in the \ncurrent mapping (whether persisted or default). Use PUT to replace entire mapping or PATCH to \nupdate existing fields. Response includes isDefault: true when the saved mapping matches defaults \nand false when it differs.",
+                "parameters": [
+                    {
+                        "name": "contentSourceType",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type (e.g., wcm, dam, jcr, portal, website, people)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Data"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid request body - missing or invalid fields, or empty body"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field(s) already exist in the mapping."
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Fully update a common field mapping",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API fully updates an existing common field mapping for the specified source type. Required\nfields: title, description, link, type, tags. Additional custom fields with string values are also\naccepted. Returns 404 if mapping does not exist. Response includes isDefault: true when the updated\nmapping matches defaults and false when it differs.",
+                "parameters": [
+                    {
+                        "name": "contentSourceType",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type (e.g., wcm, dam, jcr, portal, website, people)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid request body - missing or invalid fields"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Common field mapping not found for the source type"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "patch": {
+                "summary": "Partially update a common field mapping",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API partially updates an existing common field mapping for the specified source type. Only\nprovided fields are updated. Custom fields with string values can also be added or updated. Response\nincludes isDefault: true when the updated mapping matches defaults and false when it differs.",
+                "parameters": [
+                    {
+                        "name": "contentSourceType",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type (e.g., wcm, dam, jcr, portal, website, people)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Data"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid request body - invalid fields or no fields provided"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Common field mapping not found for the source type"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Delete a common field mapping",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API deletes the custom common field mapping for the specified source type. After deletion, subsequent GET requests will return the default mapping with isDefault: true.",
+                "parameters": [
+                    {
+                        "name": "contentSourceType",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type (e.g., wcm, dam, jcr, portal, website, people)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "204": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Common field mapping deleted successfully. Subsequent GET returns default with isDefault: true."
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content source type provided is invalid."
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Common field mapping not found for the source type"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "CommonFieldMappings"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/contentsources": {
             "get": {
                 "summary": "getContentSources with optional parameter(s) added to the endpoint with ?type=typelist and/or ?size=pagesize",
@@ -68,7 +362,7 @@
                 "summary": "postContentSources tries to create an OpenSearch document and index from the given name, type and aclLookupHost as parameter.",
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API updates multiple but only existing documents in the content source index with given ID and returns an object having a succeeded and failed ids array.",
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data"
+                    "$ref": "#/components/requestBodies/Data2"
                 },
                 "responses": {
                     "200": {
@@ -146,7 +440,7 @@
                     }
                 ],
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data"
+                    "$ref": "#/components/requestBodies/Data2"
                 },
                 "responses": {
                     "200": {
@@ -201,6 +495,16 @@
                                     "aclLookupHost": {
                                         "type": "string",
                                         "example": "https://my-environment.arbitarydomaintest.com"
+                                    },
+                                    "apiBaseUrl": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API base URL of the content source. Required for type dam.",
+                                        "example": "https://my-environment.arbitarydomaintest.com"
+                                    },
+                                    "apiPath": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API path of the content source. Required for type dam.",
+                                        "example": "/dx/api/dam/v1"
                                     },
                                     "security": {
                                         "type": "object",
@@ -286,6 +590,16 @@
                                     "aclLookupHost": {
                                         "type": "string",
                                         "example": "https://my-environment.arbitarydomaintest.com"
+                                    },
+                                    "apiBaseUrl": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API base URL of the content source. Required for type dam.",
+                                        "example": "https://my-environment.arbitarydomaintest.com"
+                                    },
+                                    "apiPath": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API path of the content source. Required for type dam.",
+                                        "example": "/dx/api/dam/v1"
                                     },
                                     "security": {
                                         "type": "object",
@@ -389,6 +703,31 @@
                 ]
             }
         },
+        "/documentcounts": {
+            "get": {
+                "summary": "getDocumentCounts",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API returns document counts for all content sources, grouped by content source ID. Each entry includes a total count and a per-document-type breakdown.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "ContentSource"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/contentsourcetypes": {
             "get": {
                 "summary": "getContentSourceTypes",
@@ -423,6 +762,51 @@
                     "ContentSource"
                 ],
                 "security": []
+            }
+        },
+        "/contentsources/{contentsource_id}/dam-reindex": {
+            "post": {
+                "summary": "postDamReindex triggers DAM content source reindexing",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authenticates to the Core API using the content source credentials and triggers a reindex.",
+                "parameters": [
+                    {
+                        "name": "contentsource_id",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "id of DAM content source",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid content source or missing configuration."
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Content Source ID not found"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    },
+                    "502": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "DAM API unavailable."
+                    }
+                },
+                "tags": [
+                    "ContentSource"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
             }
         },
         "/crawlers": {
@@ -562,6 +946,31 @@
                 ]
             }
         },
+        "/crawlers/status-summary": {
+            "get": {
+                "summary": "getCrawlerStatusSummary",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API returns aggregated crawler status counts (Running, Scheduled, Errors) and details of the most recent crawl.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Crawlers"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/crawlers/{crawler_id}": {
             "get": {
                 "summary": "getCrawlers with a single ID",
@@ -615,7 +1024,7 @@
                     }
                 ],
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data2"
+                    "$ref": "#/components/requestBodies/Data3"
                 },
                 "responses": {
                     "200": {
@@ -655,7 +1064,7 @@
                     }
                 ],
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data2"
+                    "$ref": "#/components/requestBodies/Data3"
                 },
                 "responses": {
                     "200": {
@@ -808,6 +1217,45 @@
                 ]
             }
         },
+        "/crawlers/{crawler_id}/stop": {
+            "put": {
+                "summary": "stopCrawler",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API stops a running crawler gracefully with \"crawler_id\", preserving partial crawl results",
+                "parameters": [
+                    {
+                        "name": "crawler_id",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "id of crawler",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Crawler ID not found."
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Crawlers"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
         "/contentsources/{contentsource_id}/crawlers": {
             "get": {
                 "summary": "getContentsourcesCrawlers",
@@ -845,6 +1293,27 @@
                         "Bearer": []
                     }
                 ]
+            }
+        },
+        "/crawlertypes": {
+            "get": {
+                "summary": "getCrawlerTypes",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API lists all supported crawler types.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Crawlers"
+                ],
+                "security": []
             }
         },
         "/contentsources/{contentsource_id}/documents": {
@@ -1300,7 +1769,7 @@
                     }
                 ],
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data3"
+                    "$ref": "#/components/requestBodies/Data4"
                 },
                 "responses": {
                     "200": {
@@ -1345,7 +1814,7 @@
                     }
                 ],
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data3"
+                    "$ref": "#/components/requestBodies/Data4"
                 },
                 "responses": {
                     "200": {
@@ -1920,7 +2389,7 @@
                 "summary": "postSearch",
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API returns documents and aggregations. \n                The query object is formed with a \"must\", \"should\" and/or \"must_not\" array of objects and\n                an optional minimum_should_match property.\n                It follows the standard OpenSearch Query structure.\n                The aggregations object follows the same OpenSearch Aggregation structure.\n                The page (default: 0) and pageSize (default: 100) parameters are optional.\n                The scope parameter is an array of Content Source UUIDs to filter the search results.\n                If the scope parameter is not provided, the search will be performed on all available Content Sources",
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data4"
+                    "$ref": "#/components/requestBodies/Data5"
                 },
                 "responses": {
                     "200": {
@@ -1944,7 +2413,7 @@
                 "summary": "postMySearch",
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API returns documents and aggregations. \n                The query object is formed with a \"must\", \"should\" and/or \"must_not\" array of objects and\n                an optional minimum_should_match property.\n                It follows the standard OpenSearch Query structure.\n                The aggregations object follows the same OpenSearch Aggregation structure.\n                The page (default: 0) and pageSize (default: 100) parameters are optional.\n                The scope parameter is an array of Content Source UUIDs to narrow down the search results.\n                If the scope parameter is not provided, the search will be performed on all available Content Sources",
                 "requestBody": {
-                    "$ref": "#/components/requestBodies/Data4"
+                    "$ref": "#/components/requestBodies/Data5"
                 },
                 "responses": {
                     "200": {
@@ -1959,6 +2428,90 @@
                 },
                 "tags": [
                     "ContentQuery"
+                ],
+                "security": []
+            }
+        },
+        "/auth/dx-admin-token": {
+            "post": {
+                "summary": "postDxAdminToken validates LTPA token and issues dxadmin authentication cookies",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This endpoint validates the LTPA token from cookies against DX Core access control endpoint and, if the user has Administrator access, returns { success: true } while issuing authentication via the dx-admin-jwt httpOnly cookie.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid or missing LTPA token, or user is not an administrator"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Authentication"
+                ],
+                "security": []
+            }
+        },
+        "/auth/dx-admin-login": {
+            "post": {
+                "summary": "postDxAdminLogin validates DX Admin credentials and issues dxadmin authentication cookies",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This endpoint accepts DX Admin credentials, validates them against DX Core profile endpoint, checks Administrator access, and returns { success: true } while issuing authentication via the dx-admin-jwt httpOnly cookie.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "username",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string",
+                                        "example": "dxadmin"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": ""
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid credentials or user is not an administrator"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Authentication"
+                ],
+                "security": []
+            }
+        },
+        "/auth/logout": {
+            "post": {
+                "summary": "postLogout clears the dx-admin-jwt and LtpaToken2 httpOnly cookies to end the session",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This endpoint clears both the dx-admin-jwt and LtpaToken2 httpOnly cookies, fully terminating the server-side session for the Search Admin UI and HCL DX Portal.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "Authentication"
                 ],
                 "security": []
             }
@@ -2007,6 +2560,502 @@
                 ],
                 "security": []
             }
+        },
+        "/nls": {
+            "get": {
+                "summary": "Get all NLS objects",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Retrieves all NLS (Native Language Support) objects from the system with pagination support. Returns an array of NLS documents with language codes and translations.",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "required": false,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Page number (0-indexed)",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pageSize",
+                        "required": false,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Number of results per page",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "post": {
+                "summary": "Create a new NLS object",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API creates a new NLS (Native Language Support) object with translations for a specific language.\nThe language code must be a supported locale. All translation keys must exist in Common Field Mappings.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "language"
+                                ],
+                                "properties": {
+                                    "language": {
+                                        "type": "string",
+                                        "example": "fr",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Language code (ISO 639-1 or locale variant, e.g., en, fr, pt-br, zh-tw)"
+                                    },
+                                    "translations": {
+                                        "type": "object",
+                                        "example": {
+                                            "title": "Titre",
+                                            "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Description"
+                                        },
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Key-value pairs mapping field names to localized display names"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/nls/{language}": {
+            "get": {
+                "summary": "Get NLS object for a language",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Retrieves the NLS object for a specific language code. The language code must be a supported locale (ISO 639-1 or locale variant).",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "put": {
+                "summary": "Update or create an NLS object by language (full replacement)",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API updates or creates an NLS (Native Language Support) object for the specified language. If the document exists it is completely replaced; if it does not exist a new document is created. All translation keys must exist in Common Field Mappings. Empty string values are preserved as-is.",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "required": true,
+                        "example": "fr",
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Language code (ISO 639-1 or locale variant, e.g., en, fr, pt-br, zh-tw)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Data6"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "patch": {
+                "summary": "Partially update an NLS object by language (merge)",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API partially updates an NLS (Native Language Support) object for the specified language. Only the provided translation keys are updated; existing keys not in the payload are preserved. The document must already exist. All translation keys must exist in Common Field Mappings. Empty string values are preserved as-is.",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "required": true,
+                        "example": "fr",
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Language code (ISO 639-1 or locale variant, e.g., en, fr, pt-br, zh-tw)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Data6"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            },
+            "delete": {
+                "summary": "Delete an NLS object",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API deletes an NLS (Native Language Support) object for the specified language. The default language ('en') cannot be deleted.",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "required": true,
+                        "example": "fr",
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Language code (ISO 639-1 or locale variant, e.g., en, fr, pt-br, zh-tw)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "204": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "NLS object deleted successfully"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/nls/{language}/search": {
+            "post": {
+                "summary": "Search NLS translations for a language",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "This API searches NLS translations for a specific language using case-insensitive substring matching. Searches both translation keys (field names) and values (translated text). Returns a flattened array of matching key-value pairs.",
+                "parameters": [
+                    {
+                        "name": "language",
+                        "required": true,
+                        "example": "fr",
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Language code (ISO 639-1 or locale variant, e.g., en, fr, pt-br, zh-tw)",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "searchTerm": {
+                                        "type": "string",
+                                        "example": "button",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Search term to match against translation keys and values (case-insensitive)"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/nls/cleanup": {
+            "post": {
+                "summary": "Cleanup orphaned NLS translations",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "One-time cleanup endpoint that removes all orphaned translation keys from all NLS documents. Orphaned keys are those that no longer exist in any common field mapping. Returns cleanup statistics including total documents processed, documents cleaned, and total orphaned keys removed.",
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "OK"
+                    },
+                    "201": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Created"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Bad Request"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "404": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Not Found"
+                    },
+                    "409": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Conflict"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "NLS"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
+        },
+        "/resources/{type}/search": {
+            "post": {
+                "summary": "Search resources by type",
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Generic search endpoint. The {type} path parameter determines the resource to search. Supported types: content-sources, crawlers. Uses multi_match with fuzziness. Empty searchTerm returns all. Optional sortBy and sortOrder are supported.",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "required": true,
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Resource type: content-sources | crawlers",
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "searchTerm": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Term to search for across resource fields",
+                                        "example": "wcm"
+                                    },
+                                    "pageSize": {
+                                        "type": "number",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Number of results per page (default: 50)",
+                                        "example": 50
+                                    },
+                                    "page": {
+                                        "type": "number",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Page number, 0-indexed (default: 0)",
+                                        "example": 0
+                                    },
+                                    "sortBy": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Sort field. Allowed values depend on resource type.",
+                                        "example": "name"
+                                    },
+                                    "sortOrder": {
+                                        "type": "string",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Sort direction: asc or desc (default: asc)",
+                                        "example": "asc"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+                },
+                "responses": {
+                    "200": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Success"
+                    },
+                    "400": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Invalid resource type or search parameters"
+                    },
+                    "401": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Authentication Error"
+                    },
+                    "500": {
+                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Server Error"
+                    }
+                },
+                "tags": [
+                    "ResourceQuery"
+                ],
+                "security": [
+                    {
+                        "Bearer": []
+                    }
+                ]
+            }
         }
     },
     "tags": [],
@@ -2018,6 +3067,48 @@
     "components": {
         "requestBodies": {
             "Data": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "example": "title",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field name that maps to the title field"
+                                },
+                                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": {
+                                    "type": "string",
+                                    "example": "summary",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field name that maps to the description field"
+                                },
+                                "link": {
+                                    "type": "string",
+                                    "example": "link",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field name that maps to the link field"
+                                },
+                                "type": {
+                                    "type": "string",
+                                    "example": "documentType",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field name that maps to the type field"
+                                },
+                                "tags": {
+                                    "type": "string",
+                                    "example": "tags",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Field name that maps to the tags field"
+                                },
+                                "additionalProperties": {
+                                    "type": "string",
+                                    "example": "customField",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Additional custom field mappings can be added with string values"
+                                }
+                            }
+                        }
+                    }
+                },
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+            },
+            "Data2": {
                 "content": {
                     "application/json": {
                         "schema": {
@@ -2038,6 +3129,16 @@
                                 "aclLookupHost": {
                                     "type": "string",
                                     "example": "https://my-environment.arbitarydomaintest.com"
+                                },
+                                "apiBaseUrl": {
+                                    "type": "string",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API base URL of the content source. Required for type dam.",
+                                    "example": "https://my-environment.arbitarydomaintest.com"
+                                },
+                                "apiPath": {
+                                    "type": "string",
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "API path of the content source. Required for type dam.",
+                                    "example": "/dx/api/dam/v1"
                                 },
                                 "security": {
                                     "type": "object",
@@ -2074,7 +3175,7 @@
                 },
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
             },
-            "Data2": {
+            "Data3": {
                 "content": {
                     "application/json": {
                         "schema": {
@@ -2144,7 +3245,7 @@
                 },
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
             },
-            "Data3": {
+            "Data4": {
                 "content": {
                     "application/json": {
                         "schema": {
@@ -2166,7 +3267,7 @@
                 },
                 "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
             },
-            "Data4": {
+            "Data5": {
                 "content": {
                     "application/json": {
                         "schema": {
@@ -2210,6 +3311,26 @@
                                             }
                                         }
                                     }
+                                }
+                            }
+                        }
+                    }
+                },
+                "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "request body"
+            },
+            "Data6": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "translations": {
+                                    "type": "object",
+                                    "example": {
+                                        "title": "Titre",
+                                        "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Description"
+                                    },
+                                    "x-logo":{"url":"../DX_logo.svg","backgroundColor":"#F2F4F5","altText":"HCL_Digital_Experience"},"description": "Key-value pairs mapping field names to localized display names"
                                 }
                             }
                         }
